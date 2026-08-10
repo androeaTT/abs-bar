@@ -1,7 +1,10 @@
 :root{
     --accent: #3a944a;
     --bg: transparent; 
-    --bg-blur: #4444445e; 
+    --bg-blur: #4444441c; 
+    --card-radius: 24px;
+    --card-radius-large: 20px; 
+    --card-radius-connected: 7px;
 }
 *{
     box-shadow:none;
@@ -17,20 +20,16 @@ window{
     background-color: transparent;
     transition: opacity linear 100ms;
     opacity: 1;
-    border-radius: 99999px;
     margin: 7px;
 }
 .main-content.hidden{
     opacity: 0;
 }
 .mcard{
-    background-color: #4444445e;
-    margin-left:    1.5px;
-    margin-right:   1.5px;
-    border-radius:  4px;
+    background-color: var(--bg-blur);
+    border-radius:  var(--card-radius);
     transition:     border-radius ease-in-out 250ms;
 }
-
 .cava-piece{
     background-color: #fff;
     border-radius:  2px;
@@ -66,4 +65,50 @@ popover arrow{
 }
 .status-icon{
     -gtk-icon-size: 14px;
+}
+
+.clock-full{
+    margin-top: -3px;
+}
+.time-label{
+    font-size: 30px;
+}
+.ampm-label{
+    margin-bottom: 5px;
+}   
+.date-label{
+    font-size: small;
+    margin-top: -3px;
+}
+.qs-card{
+    padding: 12px;
+    border-radius: var(--card-radius-large) var(--card-radius-large) var(--card-radius-connected) var(--card-radius-connected);
+}
+.qs-hider{
+    transition: margin ease-in-out 200ms;
+}
+.qs-hidden{
+    margin-bottom: -300px;
+}
+.grid-btn{
+    min-width: 100px;
+}
+
+.card-connected.top-left{
+    border-top-left-radius: var(--card-radius-connected);
+}
+.card-connected.top-right{
+    border-top-right-radius: var(--card-radius-connected);
+}
+.card-connected.bottom-left{
+    border-bottom-left-radius: var(--card-radius-connected);
+}
+.card-connected.bottom-right{
+    border-bottom-right-radius: var(--card-radius-connected);
+}
+.menubutton-compact .toggle{
+    min-width: 0px;
+    min-height: 0px;
+    padding: 0;
+    * { padding: 0; }
 }

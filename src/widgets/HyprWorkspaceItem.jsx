@@ -3,6 +3,7 @@ Status bar for hyprland
 Copyright (C) 2026  androeat (dimamazepa9@gmail.com)
 */
 import { createBinding } from "ags"
+import AHyprland from "gi://AstalHyprland"
 import AApps from "gi://AstalApps"
 import Gtk from "gi://Gtk?version=4.0"
 
@@ -28,7 +29,7 @@ function HyprWorkspacesItem({workspace}) {
     return (
         <button 
             iconName={ isClientsExists((e)=> e ? icon() : "dot-symbolic" )} 
-            onClicked={() => workspace.focus()} 
+            onClicked={() => AHyprland.get_default().dispatch("hl.dsp.focus({workspace = " + workspace.id + "})", "")} 
             halign={Gtk.Align.CENTER} 
             class="circular flat" 
         />

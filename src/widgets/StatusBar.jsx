@@ -4,9 +4,9 @@ import { createBinding } from "ags"
 
 import Gtk from "gi://Gtk?version=4.0"
 
-import audioManager from "../AudioManager.jsx"
-import { getNetworkManager } from "../NetworkManager.jsx"
-import { getWarpManager } from "../WarpManager.jsx"
+import audioManager from "../managers/AudioManager.jsx"
+import { getNetworkManager } from "../managers/NetworkManager.jsx"
+import { getWarpManager } from "../managers/WarpManager.jsx"
 
 @register()
 class StatusBar extends Gtk.Button {

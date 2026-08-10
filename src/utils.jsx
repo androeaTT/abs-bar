@@ -3,7 +3,7 @@ Status bar for hyprland
 Copyright (C) 2026  androeat (dimamazepa9@gmail.com)
 */
 import config from "./config.jsx"
-import { createBinding } from "ags"
+import { createBinding, createComputed } from "ags"
 import GLib from 'gi://GLib';
 import AHyprland from "gi://AstalHyprland"
 import app from "ags/gtk4/app"
@@ -75,10 +75,8 @@ export function getWorkspacesRange(hypr, monitor) {
         return result
     })
 }
-export function getSelectedMonitors() {
-    return createBinding(app, "monitors")((i) => {
-        let result = []
-        config.MONITORS.forEach((e) => result.push(i[e]))
-        return result
-    })
+export function getMonitorsByIds(appmonitors, ids) {
+    let result = []
+    ids.forEach((e) => result.push(appmonitors[e]))
+    return result
 }

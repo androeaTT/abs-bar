@@ -5,7 +5,7 @@ Copyright (C) 2026  androeat (dimamazepa9@gmail.com)
 import AHyprland from "gi://AstalHyprland"
 import { getCurrentMonitor, getWorkspaces, getWorkspacesRange, findWorkspaceById } from "../utils.jsx"
 import { For, createBinding } from "ags"
-import { state } from "../GlobalStateManager.jsx"
+import { state } from "../managers/GlobalStateManager.jsx"
 import GLib from 'gi://GLib';
 import Gtk from "gi://Gtk?version=4.0"
 import config from "../config";

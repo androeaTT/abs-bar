@@ -4,7 +4,7 @@ Copyright (C) 2026  androeat (dimamazepa9@gmail.com)
 */
 import config from "../config.jsx"
 import { createState, createBinding } from "ags"
-import { state } from "../GlobalStateManager.jsx"
+import { state } from "../managers/GlobalStateManager.jsx"
 
 import AHyprland from "gi://AstalHyprland"
 import { Astal } from "ags/gtk4"

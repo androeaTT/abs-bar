@@ -10,7 +10,7 @@ function Clock() {
     const clock = createPoll("", 1000, "date +%I:%M")
 
     return (
-        <menubutton class="flat circular ">
+        <menubutton class="flat menubutton-compact" >
             <label class="clock" label={clock}></label>
             <popover>
                 <Gtk.Calendar />

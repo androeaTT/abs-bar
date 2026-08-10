@@ -4,10 +4,10 @@ Copyright (C) 2026  androeat (dimamazepa9@gmail.com)
 */
 import { createState, createBinding } from "ags"
 import { property, register, getter } from "ags/gobject"
-import Card from "./widgets/Card.jsx"
+import Card from "../widgets/Card.jsx"
 import { state } from "./GlobalStateManager.jsx"
 import { createPoll } from "ags/time"
-import config from "./config.jsx"
+import config from "../config.jsx"
 
 import GObject  from "gi://GObject?version=2.0"
 import Cava     from "gi://AstalCava"
@@ -15,7 +15,7 @@ import Adw      from "gi://Adw?version=1"
 import Gtk      from "gi://Gtk?version=4.0"
 import GLib     from 'gi://GLib'
 
-import { average } from "./utils.jsx"
+import { average } from "../utils.jsx"
 
 @register()
 class CavaManager extends GObject.Object {
@@ -43,21 +43,20 @@ class CavaManager extends GObject.Object {
         return value
     }
 
-    get Widget() {
-        const box = <box halign={Gtk.Align.CENTER} orientation={Gtk.Orientation.HORIZONTAL} spacing={3} />
+    Widget({... props}) {
+        const box = <box halign={Gtk.Align.CENTER} hexpand={true} orientation={Gtk.Orientation.HORIZONTAL} spacing={3} />
         const revealer = (
             <revealer 
                 transitionType={Gtk.RevealerTransitionType.SWING_LEFT} 
-                halign={Gtk.Align.CENTER} 
+                halign={Gtk.Align.FILL} 
                 hexpand={true}
-                revealChild={createBinding(this, "isSilence")((e) => !e)}
+                revealChild={createBinding(cavaManager, "isSilence")((e) => !e)}
             >   
-                <Card>
+                <Card {... props}>
                     <box 
-                        margin-start={4} 
                         width_request={102} 
                         orientation={Gtk.Orientation.VERTICAL} 
-                        halign={Gtk.Align.CENTER} 
+                        halign={Gtk.Align.FILL} 
                     >
                         {box}
                     </box>
@@ -65,8 +64,8 @@ class CavaManager extends GObject.Object {
             </revealer>
         )
 
-        for (let index = 0; index < this.#cava.bars; index++) {
-            const barHeigth = createBinding(this, "values")((e) => e[index])
+        for (let index = 0; index < cavaManager.#cava.bars; index++) {
+            const barHeigth = createBinding(cavaManager, "values")((e) => e[index])
             barHeigth()
             box.append(
                 <Adw.Clamp orientation={Gtk.Orientation.VERTICAL} maximum-size={config.CAVA_MAX_HEIGHT}>

@@ -9,11 +9,13 @@ import GObject from "gi://GObject?version=2.0"
 @register()
 class InstanceStateManager extends GObject.Object {
     @property(Boolean)  isCurrentWorkspaceEmpty = false
+    @property(Boolean)  isQuickSettingsShowed   = true
     
     constructor(){
         super()
         
         this.isCurrentWorkspaceEmptyBind    = createBinding(this, "isCurrentWorkspaceEmpty")
+        this.isQuickSettingsShowedBind      = createBinding(this, "isQuickSettingsShowed")
     }
 }
 export default InstanceStateManager

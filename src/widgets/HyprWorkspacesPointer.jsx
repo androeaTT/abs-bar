@@ -5,7 +5,7 @@ Copyright (C) 2026  androeat (dimamazepa9@gmail.com)
 import Gtk from "gi://Gtk?version=4.0"
 import Adw from "gi://Adw?version=1"
 import { findWorkspaceById } from "../utils.jsx"
-import { state } from "../GlobalStateManager.jsx"
+import { state } from "../managers/GlobalStateManager.jsx"
 
 function HyprWorkspacesPointer({hypr, workspaces, monitor}) {
     function getFocusedWpCords(focusedWpIndex, fixed, workspacesAmount, pointerWidth, pointerHeight, valign, margin) {
