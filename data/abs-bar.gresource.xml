@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/androeat/absbar">
+    <file alias="bar.css">style.css</file>
+    <file>icons/hicolor/scalable/actions/bell-outline-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/circle-filled-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/dot-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/network-shield-crossed-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/network-shield-dots-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/network-shield-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/network-vpn-no-route-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/padlock-symbolic.svg</file>
+  </gresource>
+</gresources>

@@ -1,6 +1,7 @@
-SCRIPT_DIR=$(dirname "$(realpath "$0")")
-cd $SCRIPT_DIR
-ags bundle app.jsx abs-bar -r .
-cp ./data -r ~/.local/share/abs-bar
-mv ./abs-bar ~/.local/bin/abs-bar
-abs-bar $* 
+#!/bin/bash
+# Builds the bar, installs it to ~/.local/bin/abs-bar and starts it.
+set -e
+cd "$(dirname "$(realpath "$0")")"
+cargo build --release
+install -Dm755 "${CARGO_TARGET_DIR:-target}/release/abs-bar" ~/.local/bin/abs-bar
+exec ~/.local/bin/abs-bar "$@"
