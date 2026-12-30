@@ -28,6 +28,7 @@ window{
 .mcard{
     background-color: var(--bg-blur);
     border-radius:  var(--card-radius);
+    border: #fff2 solid 1px;
     transition:     border-radius ease-in-out 250ms;
 }
 .cava-piece{

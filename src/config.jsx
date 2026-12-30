@@ -20,7 +20,7 @@ const config = {
     CAVA_MAX_HEIGHT:                32,                             // max width of each cava piece, better not above 32 
     
     WORKSPACES_RANGE_PER_MONITOR:   {                               // range of workspaces on each monitor:
-        "HDMI-A-3": [1,9],                                          //    multiple              
+        "HDMI-A-4": [1,9],                                          //    multiple              
         "DP-3":     [10, 10]                                        //    single
     },
     IS_WORKSPACES_DYNAMIC:          false,                          // ignores range and show only exiting workspaces
